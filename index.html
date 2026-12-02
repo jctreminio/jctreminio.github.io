@@ -96,19 +96,21 @@
      cambia los textos. No olvides la coma al final de cada línea.
    - Escribe el nombre EXACTO del PDF (mayúsculas incluidas).
    - Si algo aún no está listo, déjalo vacío: ""  (saldrá "coming soon")
-   - Si una sesión no tiene handout, simplemente no pongas "handout".
+   - Si un botón no aplica (handout, enunciado o solucion), simplemente
+     no lo pongas y ese botón no aparecerá.
    ===================================================================== */
 
 const ejercicios = [
   { titulo: "TA Session 1", descripcion: "Exercises 8, 9 and 4.10", handout: "TA_Session_I_Theory_Handout.pdf", enunciado: "TA_Session_I_Exercises_8_9_4_10.pdf", solucion: "TA_Session_I_Handwritten_Notes.pdf" },
   { titulo: "TA Session 2", descripcion: "Exercises 2, 6 and 11", handout: "TA_2_Theory_Handout.pdf", enunciado: "Enunciados_Ejercicios_2_6_11.pdf", solucion: "Soluciones_TA_2.pdf" },
   { titulo: "TA Session 3", descripcion: "Exercises 8 and 9", handout: "TA_session_III_Theory_Handout.pdf", enunciado: "TA_session_Ex8_Ex9.pdf", solucion: "TA_session_Ex8_Ex9_solutions_students.pdf" },
+  { titulo: "TA Sessions 4 and 5", descripcion: "Review session before the final examination", solucion: "Review_exercises_solutions_v2.pdf" },
 ];
 
 const material = [
 ];
 
-const ultimaActualizacion = "November 25, 2026";
+const ultimaActualizacion = "December 2, 2026";
 
 /* ===================== No hace falta tocar lo de abajo ===================== */
 
@@ -128,7 +130,11 @@ function tarjeta(titulo, descripcion, botones) {
 }
 
 document.getElementById("lista-ejercicios").innerHTML = ejercicios.length
-  ? ejercicios.map(e => tarjeta(e.titulo, e.descripcion, (e.handout !== undefined ? boton("Handout", e.handout) : "") + boton("Exercises", e.enunciado) + boton("Solutions", e.solucion))).join("")
+  ? ejercicios.map(e => tarjeta(e.titulo, e.descripcion,
+      (e.handout   !== undefined ? boton("Handout", e.handout)     : "") +
+      (e.enunciado !== undefined ? boton("Exercises", e.enunciado) : "") +
+      (e.solucion  !== undefined ? boton("Solutions", e.solucion)  : "")
+    )).join("")
   : `<p class="empty">No exercises yet.</p>`;
 
 document.getElementById("lista-material").innerHTML = material.length
